@@ -1,0 +1,242 @@
+# Mỗi phần là MỘT nhánh, làm đúng ngày ghi trên đầu khối. Ngày có 2 phần thì làm xong phần trên rồi làm phần dưới.
+# Copy TỪNG BƯỚC (đoạn giữa hai dòng "# =====") dán vào PowerShell, Enter. Xong bước này mới sang bước sau.
+
+######################## PHẦN 1/8 · T2 14/12 · S2-26-1 ########################
+
+# ----- 5 bước 0.x dưới đây chỉ làm MỘT LẦN, trước phần đầu tiên -----
+
+# ===== Bước 0.1. Kiểm tra phiên bản Git và Node =====
+git --version
+node --version
+# Đúng: hiện "git version ..." và "v..." (số nào cũng được).
+
+# ===== Bước 0.2. Đặt thư mục đúng chỗ =====
+# Tạo thư mục C:\dong-gop, giải nén file nén, lấy thư mục TV10-vo-quoc-anh đặt vào đó:
+#
+#   C:\dong-gop\
+#   └── TV10-vo-quoc-anh\        ← thư mục của bạn
+#       ├── LENH.txt
+#       ├── GIAI-THICH.md
+#       ├── LUU-Y.txt
+#       ├── kiem-tra.mjs
+#       ├── manifest.json
+#       └── code\
+#
+# Sau bước 0.3 sẽ có thêm thư mục repo, nằm ngang hàng:
+#
+#   C:\dong-gop\
+#   ├── TV10-vo-quoc-anh\                       ← thư mục của bạn: chỉ đọc, chép code từ đây
+#   └── AI-Driven_Project-Scaffolding_HKDN\     ← repo: commit, push ở đây
+
+# ===== Bước 0.3. Clone repo =====
+git clone https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN.git "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+# Đúng: có thư mục C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN
+# Báo "already exists": bạn đã clone rồi, sang bước 0.4.
+
+# ===== Bước 0.4. Vào thư mục repo (từ đây mọi lệnh đều chạy ở đây) =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+# C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN>
+
+# ===== Bước 0.5. Khai tên, kiểm email =====
+git config user.name "Võ Quốc Anh"
+git config user.email
+# Đúng: in ra email GitHub của bạn.
+# git config user.email "email-github-cua-ban@gmail.com"
+
+# ===== Phần 1 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B feat/S2-26-acceptance-agent origin/main
+git clean -fdq
+
+# ===== Phần 1 · Bước 2. Chép code phần S2-26-1 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\01-S2-26-1\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 1 · Bước 3. Commit =====
+git add -- "packages/core/src/team/agents/fixtures.ts" "packages/core/src/team/agents/team-fixture.ts"
+git commit -m "feat(spec): Agent Tiêu chí chấp nhận Given/When/Then [S2-26]"
+
+# ===== Phần 1 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S2-26-1
+
+# ===== Phần 1 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin feat/S2-26-acceptance-agent
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/feat/S2-26-acceptance-agent?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
+
+######################## PHẦN 2/8 · T3 15/12 · S2-26-2 ########################
+
+# ===== Phần 2 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B docs/S2-26-acceptance-agent origin/main
+git clean -fdq
+
+# ===== Phần 2 · Bước 2. Chép code phần S2-26-2 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\02-S2-26-2\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 2 · Bước 3. Commit =====
+git add -- "docs/agents/accept.md"
+git commit -m "docs: tài liệu Agent Tiêu chí chấp nhận Given/When/Then [S2-26]"
+
+# ===== Phần 2 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S2-26-2
+
+# ===== Phần 2 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin docs/S2-26-acceptance-agent
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/docs/S2-26-acceptance-agent?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
+
+######################## PHẦN 3/8 · T4 16/12 · S3-21-1 ########################
+
+# ===== Phần 3 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B feat/S3-21-roadmap-stress-check origin/main
+git clean -fdq
+
+# ===== Phần 3 · Bước 2. Chép code phần S3-21-1 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\03-S3-21-1\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 3 · Bước 3. Commit =====
+git add -- "packages/core/src/team/agents/report.ts"
+git commit -m "feat(spec): kiểm sức chịu kiến trúc theo lộ trình [S3-21]"
+
+# ===== Phần 3 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S3-21-1
+
+# ===== Phần 3 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin feat/S3-21-roadmap-stress-check
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/feat/S3-21-roadmap-stress-check?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
+
+######################## PHẦN 4/8 · T5 17/12 · S3-08-1 ########################
+
+# ===== Phần 4 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B feat/S3-08-usage-dashboard-part1 origin/main
+git clean -fdq
+
+# ===== Phần 4 · Bước 2. Chép code phần S3-08-1 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\04-S3-08-1\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 4 · Bước 3. Commit =====
+git add -- "apps/extension/src/projects/dashboard.ts" "apps/extension/src/usage/usage.ts"
+git commit -m "feat(webview): webview M7 Usage và M8 Dashboard (phần 1/2) [S3-08]"
+
+# ===== Phần 4 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S3-08-1
+
+# ===== Phần 4 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin feat/S3-08-usage-dashboard-part1
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/feat/S3-08-usage-dashboard-part1?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
+
+######################## PHẦN 5/8 · T2 21/12 · S3-08-2 ########################
+
+# ===== Phần 5 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B feat/S3-08-usage-dashboard-part2 origin/main
+git clean -fdq
+
+# ===== Phần 5 · Bước 2. Chép code phần S3-08-2 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\05-S3-08-2\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 5 · Bước 3. Commit =====
+git add -- "apps/extension/src/webview/dashboard-view.ts" "apps/extension/src/webview/usage-view.ts"
+git commit -m "feat(webview): webview M7 Usage và M8 Dashboard (phần 2/2) [S3-08]"
+
+# ===== Phần 5 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S3-08-2
+
+# ===== Phần 5 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin feat/S3-08-usage-dashboard-part2
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/feat/S3-08-usage-dashboard-part2?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
+
+######################## PHẦN 6/8 · T3 22/12 · S3-08-3 ########################
+
+# ===== Phần 6 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B test/S3-08-usage-dashboard-part1 origin/main
+git clean -fdq
+
+# ===== Phần 6 · Bước 2. Chép code phần S3-08-3 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\06-S3-08-3\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 6 · Bước 3. Commit =====
+git add -- "apps/extension/src/projects/dashboard.test.ts" "apps/extension/src/usage/usage.test.ts"
+git commit -m "test(webview): kiểm thử webview M7 Usage và M8 Dashboard (phần 1/2) [S3-08]"
+
+# ===== Phần 6 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S3-08-3
+
+# ===== Phần 6 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin test/S3-08-usage-dashboard-part1
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/test/S3-08-usage-dashboard-part1?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
+
+######################## PHẦN 7/8 · T4 23/12 · S3-08-4 ########################
+
+# ===== Phần 7 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B test/S3-08-usage-dashboard-part2 origin/main
+git clean -fdq
+
+# ===== Phần 7 · Bước 2. Chép code phần S3-08-4 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\07-S3-08-4\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 7 · Bước 3. Commit =====
+git add -- "apps/extension/src/webview/dashboard-view.test.ts" "apps/extension/src/webview/usage-view.test.ts"
+git commit -m "test(webview): kiểm thử webview M7 Usage và M8 Dashboard (phần 2/2) [S3-08]"
+
+# ===== Phần 7 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S3-08-4
+
+# ===== Phần 7 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin test/S3-08-usage-dashboard-part2
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/test/S3-08-usage-dashboard-part2?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
+
+######################## PHẦN 8/8 · T5 24/12 · S2-39-1 ########################
+
+# ===== Phần 8 · Bước 1. Lấy main mới nhất, tạo nhánh sạch =====
+cd "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN"
+git fetch origin
+git checkout -f -B docs/S2-39-srs-update origin/main
+git clean -fdq
+
+# ===== Phần 8 · Bước 2. Chép code phần S2-39-1 =====
+Copy-Item -Path "C:\dong-gop\TV10-vo-quoc-anh\code\08-S2-39-1\*" -Destination "C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN" -Recurse -Force
+
+# ===== Phần 8 · Bước 3. Commit =====
+git add -- "docs/KE-HOACH-THUC-HIEN-AIPSO-v2.docx" "docs/SRS-AIPSO-v1.2.docx" "docs/WBS-AIPSO.docx"
+git commit -m "docs: SRS 1.2, WBS và kế hoạch nâng cấp [S2-39]"
+
+# ===== Phần 8 · Bước 4. Kiểm tra (phải hiện ✅ Khớp) =====
+node "C:\dong-gop\TV10-vo-quoc-anh\kiem-tra.mjs" . TV10 S2-39-1
+
+# ===== Phần 8 · Bước 5. Đẩy nhánh, mở PR =====
+git push -u origin docs/S2-39-srs-update
+Start-Process "https://github.com/Congtai308/AI-Driven_Project-Scaffolding_HKDN/compare/docs/S2-39-srs-update?expand=1"
+# Trình duyệt mở trang PR: bấm nút xanh "Create pull request".
+# Push báo "rejected" ở phần này: bạn đã đẩy phần này rồi, chỉ cần chạy lại dòng Start-Process để mở PR.
+# Xong, nhắn TV01. TV01 sẽ duyệt và gộp vào main.
