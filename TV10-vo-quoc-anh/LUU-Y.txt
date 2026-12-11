@@ -1,0 +1,44 @@
+LƯU Ý KHI ĐẨY CODE LÊN REPO AI-Driven_Project-Scaffolding_HKDN
+==============================================================
+
+CÁCH LÀM: trong 2 tuần (T2 14/12 đến T6 25/12), mỗi ngày làm 1 đến 2 PHẦN.
+Mỗi phần một nhánh riêng: đẩy nhánh lên rồi mở PR. TV01 duyệt và gộp vào main.
+Lịch của bạn nằm ở GIAI-THICH.md.
+
+TRƯỚC KHI LÀM
+1. Bấm Accept lời mời vào repo trong email GitHub. Chưa Accept thì không tải repo về được.
+2. Tạo thư mục C:\dong-gop (nếu chưa có), rồi đặt thư mục có mã TV của bạn vào đó.
+   Ví dụ đúng: C:\dong-gop\TV05-nguyen-kim-huy\LENH.txt
+   Sai:       C:\dong-gop\aipso-dong-gop\TV05-nguyen-kim-huy\LENH.txt
+3. Đã làm theo bản hướng dẫn cũ (đã có thư mục C:\dong-gop\AI-Driven_Project-Scaffolding_HKDN):
+   XÓA thư mục đó đi rồi làm lại từ Bước 0.1. Repo đã được làm sạch, bản cũ không dùng được nữa.
+4. Máy cần có Git và Node.js. Bước 0.1 sẽ kiểm giúp.
+5. Bắt đầu từ T2 14/12, sau khi TV01 báo đã đẩy phần nền.
+
+KHI LÀM
+6. Mở LENH.txt, tìm khối "PHẦN x" có ngày hôm nay. Copy TỪNG BƯỚC (giữa hai dòng "# =====") dán vào PowerShell, Enter.
+   Xong bước này mới sang bước sau. Không dán cả file một lần.
+   Ngày có 2 phần: làm xong phần trên (tới bước 5) rồi mới làm phần dưới.
+7. Bước 0.5 (chỉ lần đầu): email hiện ra phải là email GitHub của bạn. Sai email thì commit không tính là của bạn.
+8. Không mở và lưu file trong repo, không chạy npm.
+   Lưu một lần thôi là file đã khác bản gốc, bước kiểm tra sẽ báo lỗi.
+9. Không dùng: git add .     git add -A     git push --force
+   Không đẩy thẳng lên main: repo sẽ chặn, phải đi qua nhánh và PR.
+10. Bước 1 mỗi phần tự lấy main mới nhất và dọn sạch repo. Phần hôm trước chưa được gộp cũng không sao, cứ làm tiếp.
+
+TRƯỚC KHI ĐẨY
+11. Bước 4 phải hiện: ✅ Khớp, và dòng "Tác giả" là tên, email của bạn.
+    Không thấy ✅ thì KHÔNG đẩy, chụp màn hình gửi TV01.
+
+KHI ĐẨY
+12. Hiện cửa sổ đăng nhập GitHub: đăng nhập TÀI KHOẢN CỦA BẠN, không dùng tài khoản người khác.
+13. Trình duyệt mở trang PR: bấm nút xanh "Create pull request". Không cần tự bấm Merge, TV01 sẽ gộp.
+14. Push báo "rejected": phần này bạn đã đẩy rồi. Chỉ cần chạy lại dòng Start-Process để mở PR.
+
+SAU KHI ĐẨY
+15. Nhắn TV01: "TVxx xong phần <mã>".
+16. Lỡ một ngày thì hôm sau làm bù, theo đúng thứ tự trong LENH.txt.
+
+GẶP LỖI
+- Dừng lại. Không tự sửa, không thử lệnh lạ.
+- Chụp màn hình gửi TV01.
