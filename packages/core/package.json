@@ -1,0 +1,56 @@
+{
+  "name": "@aipco/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lõi sinh gói: Agent, Orchestrator, Composer, Renderer, Test Compiler, Assembler, Validator, Packager",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "aipco": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./team": {
+      "import": {
+        "types": "./dist/team.d.ts",
+        "default": "./dist/team.js"
+      },
+      "require": {
+        "types": "./dist/team.d.cts",
+        "default": "./dist/team.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aipco/blueprint": "*",
+    "@aipco/contracts": "*",
+    "@aipco/llm": "*",
+    "eta": "4.6.0",
+    "pdfjs-dist": "6.5.438",
+    "yazl": "3.3.1",
+    "zod": "4.6.7",
+    "@aipco/design-kb": "*"
+  },
+  "devDependencies": {
+    "@types/yazl": "3.3.1"
+  }
+}
